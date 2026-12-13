@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Oxanium } from "next/font/google";
 import type { ReactNode } from "react";
+import { RegisterSW } from "@/components/RegisterSW";
 import { BJ_SETTINGS_KEY, SEA_SETTINGS_KEY, SETTINGS_KEY } from "@/lib/storageKeys";
 import "./globals.css";
 
@@ -10,11 +11,16 @@ const oxanium = Oxanium({ subsets: ["latin"], variable: "--font-oxanium" });
 export const metadata: Metadata = {
   title: { default: "I'm Bored", template: "%s | I'm Bored" },
   description: "Little games for when you have nothing to do.",
+  applicationName: "I'm Bored",
+  appleWebApp: { capable: true, title: "I'm Bored", statusBarStyle: "black-translucent" },
+  icons: { apple: "/icons/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0b1129",
 };
 
 // Runs before first paint so returning players don't see a flash of the default theme.
@@ -35,7 +41,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <head>
         <script dangerouslySetInnerHTML={{ __html: restoreTheme + restoreSeaTheme + restoreBjTheme + restoreArcana }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <RegisterSW />
+      </body>
     </html>
   );
 }
