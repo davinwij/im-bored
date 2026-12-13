@@ -1,0 +1,238 @@
+/* The "I'm Bored" main menu. Every class starts with hub-, because Next.js keeps
+   this file loaded after you move on to a game. */
+
+html:has(.hub) {
+  background: #ffd43b;
+}
+
+.hub {
+  --hub-bg: #ffd43b;
+  --hub-ink: #23184f;
+  --hub-card: #fffaea;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  min-height: 100dvh;
+  padding: 3rem 1.25rem;
+  background: var(--hub-bg);
+  color: var(--hub-ink);
+  color-scheme: light;
+  text-align: center;
+}
+
+/* ---------- Title: too bored to stand up straight ---------- */
+
+.hub-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.22em;
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(4.75rem, 17vw, 11rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  user-select: none;
+}
+
+.hub-word {
+  display: flex;
+}
+
+.hub-letter {
+  display: inline-block;
+  transform: translateY(var(--sag)) rotate(var(--tilt));
+  transform-origin: 50% 85%;
+  transition: transform 0.45s cubic-bezier(0.3, 1.9, 0.5, 1) calc(var(--n) * 25ms);
+  animation: hub-slump 0.8s cubic-bezier(0.55, 0, 0.4, 1.6) calc(0.45s + var(--n) * 55ms) backwards;
+}
+
+.hub-apostrophe {
+  transform-origin: 50% 25%;
+}
+
+/* Starts upright, then sags. */
+@keyframes hub-slump {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* Pointing at a game wakes the title up. */
+.hub:has(.hub-card:hover, .hub-card:focus-visible) .hub-letter {
+  transform: translateY(0) rotate(0deg);
+}
+
+.hub-intro {
+  margin-top: 1.5rem;
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  font-weight: 600;
+}
+
+/* ---------- Games ---------- */
+
+.hub-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: 2rem;
+  width: min(46rem, 100%);
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 3px solid var(--hub-ink);
+  border-radius: 1.75rem;
+  background: var(--hub-card);
+  box-shadow: 8px 8px 0 var(--hub-ink);
+  text-align: left;
+  transition: translate 0.16s ease, rotate 0.16s ease, box-shadow 0.16s ease;
+}
+
+.hub-games li:nth-child(odd) .hub-card {
+  rotate: -1.2deg;
+}
+
+.hub-games li:nth-child(even) .hub-card {
+  rotate: 1.2deg;
+}
+
+.hub-games li .hub-card:is(:hover, :focus-visible) {
+  translate: -3px -4px;
+  rotate: 0deg;
+  box-shadow: 12px 13px 0 var(--hub-ink);
+}
+
+.hub-games li .hub-card:active {
+  translate: 4px 4px;
+  box-shadow: 2px 2px 0 var(--hub-ink);
+}
+
+.hub .hub-card:focus-visible {
+  outline: 4px solid var(--hub-ink);
+  outline-offset: 6px;
+}
+
+.hub-art {
+  padding: 1.25rem 1.25rem 1.1rem;
+  border-bottom: 3px solid var(--hub-ink);
+}
+
+.hub-art svg {
+  width: 100%;
+  height: auto;
+}
+
+.hub-art-mine {
+  background: #0b1129;
+}
+
+.hub-art-sea {
+  background: #071b2d;
+}
+
+.hub-art-arcana {
+  background: radial-gradient(ellipse at 50% 30%, #3b2a5c, #211b2b 60%, #15121d);
+}
+
+.hub-art-cards {
+  background: radial-gradient(ellipse at 50% 35%, #1b7354, #145c43 50%, #0b382b);
+}
+
+.hub-card-index {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.hub-sea {
+  position: relative;
+}
+
+.hub-sea > svg + svg {
+  position: absolute;
+  inset: 0;
+}
+
+.hub-clue {
+  font-family: var(--font-oxanium), ui-sans-serif, system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.hub-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.hub-card h2 {
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.hub-card p {
+  flex: 1;
+  line-height: 1.45;
+}
+
+.hub-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  background: var(--hub-ink);
+  color: var(--hub-bg);
+  font-weight: 700;
+}
+
+/* On a phone, shorter pictures so the second game shows without much scrolling. */
+@media (max-width: 599px) {
+  .hub {
+    gap: 2rem;
+    padding-block: 2rem;
+  }
+
+  .hub-intro {
+    margin-top: 0.75rem;
+  }
+
+  .hub-games {
+    gap: 1.5rem;
+  }
+
+  .hub-art {
+    padding: 0.9rem;
+  }
+
+  .hub-art svg {
+    max-height: 6.5rem;
+  }
+
+  .hub-card-body {
+    padding: 0.85rem 1.1rem 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-letter {
+    transition: none;
+    animation: none;
+  }
+
+  .hub-card {
+    transition: none;
+  }
+}

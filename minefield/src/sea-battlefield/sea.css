@@ -1,0 +1,1297 @@
+/* Sea Battlefield styles. Only the /sea-battlefield route imports this file, but
+   Next.js keeps a stylesheet loaded after you navigate away, so none of these
+   class names are used by the rest of the site. */
+
+@layer theme, base, components, utilities;
+
+/* ---------- Themes ----------
+   The theme sits on <html> so the page background and the shared buttons and
+   dialogs follow it. Adding a theme: add a block here and an entry in
+   lib/themes.ts. These stay outside any layer so they win over the site's own
+   theme variables. */
+
+html[data-sea="deep-ocean"] {
+  color-scheme: dark;
+  --bg: #071b2d;
+  --glow: #0f3552;
+  --surface: #0c2740;
+  --surface-2: #123b56;
+  --line: #1f4f6e;
+  --ink: #eaf4f8;
+  --muted: #92b5c9;
+  --accent: #47c8e8;
+  --accent-ink: #03202b;
+  --shadow: rgb(0 8 16 / 0.7);
+  --water-top: #1a5074;
+  --water: #123b56;
+  --water-line: #245d80;
+  --glint: rgb(71 200 232 / 0.22);
+  --miss-bg: #3b5265;
+  --miss-mark: #b8cdd9;
+  --ripple: #a6e6f7;
+  --hit: #f05d5e;
+  --hit-2: #ff9f43;
+  --hit-ink: #200506;
+  --hit-text: #ffab5c;
+  --flame: #fff;
+  --sunk-bg: #4a1f2c;
+  --wave-far: rgb(18 59 86 / 0.4);
+  --wave-middle: rgb(18 59 86 / 0.6);
+  --wave-near: rgb(13 48 72 / 0.85);
+  --ship-carrier: #a9d9ea;
+  --ship-battleship: #ffd166;
+  --ship-cruiser: #7ce0b0;
+  --ship-submarine: #c4a9ff;
+  --ship-destroyer: #ff9f43;
+}
+
+html[data-sea="arctic"] {
+  color-scheme: light;
+  --bg: #def0fb;
+  --glow: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #e9f5fd;
+  --line: #bcdcef;
+  --ink: #0c2d43;
+  --muted: #456880;
+  --accent: #0f76b5;
+  --accent-ink: #ffffff;
+  --shadow: rgb(30 96 136 / 0.28);
+  --water-top: #c3e8fb;
+  --water: #a4d8f3;
+  --water-line: #7fc0e4;
+  --glint: rgb(255 255 255 / 0.85);
+  --miss-bg: #d5dee4;
+  --miss-mark: #547083;
+  --ripple: #0f76b5;
+  --hit: #d6333f;
+  --hit-2: #f58a1f;
+  --hit-ink: #ffffff;
+  --hit-text: #b01f2a;
+  --flame: #fff;
+  --sunk-bg: #f6c6ca;
+  --wave-far: rgb(165 217 243 / 0.35);
+  --wave-middle: rgb(127 192 228 / 0.35);
+  --wave-near: rgb(105 180 222 / 0.45);
+  --ship-carrier: #1b5c87;
+  --ship-battleship: #855600;
+  --ship-cruiser: #0f6b46;
+  --ship-submarine: #573aab;
+  --ship-destroyer: #ab400b;
+}
+
+html[data-sea="sunset"] {
+  color-scheme: dark;
+  --bg: #23103a;
+  --glow: #5c2455;
+  --surface: #311849;
+  --surface-2: #43205c;
+  --line: #63367b;
+  --ink: #fff1ea;
+  --muted: #d1b1d5;
+  --accent: #ff8a5c;
+  --accent-ink: #2b0d12;
+  --shadow: rgb(12 2 22 / 0.7);
+  --water-top: #5f377d;
+  --water: #4a2766;
+  --water-line: #734691;
+  --glint: rgb(255 165 125 / 0.25);
+  --miss-bg: #62566f;
+  --miss-mark: #ded1e8;
+  --ripple: #ffcdb8;
+  --hit: #ff5470;
+  --hit-2: #ffb13d;
+  --hit-ink: #2b0410;
+  --hit-text: #ffbc70;
+  --flame: #fff;
+  --sunk-bg: #6b1d3b;
+  --wave-far: rgb(255 111 97 / 0.12);
+  --wave-middle: rgb(214 77 120 / 0.18);
+  --wave-near: rgb(92 29 88 / 0.8);
+  --ship-carrier: #ffdcc7;
+  --ship-battleship: #ffd166;
+  --ship-cruiser: #8ee6c0;
+  --ship-submarine: #cbb4ff;
+  --ship-destroyer: #ff9e7a;
+}
+
+html[data-sea="tropical"] {
+  color-scheme: dark;
+  --bg: #043b39;
+  --glow: #0c6c63;
+  --surface: #07504c;
+  --surface-2: #0b645d;
+  --line: #178279;
+  --ink: #eefff9;
+  --muted: #abded3;
+  --accent: #7ae582;
+  --accent-ink: #042e0f;
+  --shadow: rgb(0 18 16 / 0.65);
+  --water-top: #17a09b;
+  --water: #0f8481;
+  --water-line: #29b3ac;
+  --glint: rgb(190 255 245 / 0.28);
+  --miss-bg: #3e6c67;
+  --miss-mark: #d0ece7;
+  --ripple: #c9fff5;
+  --hit: #ff6b5b;
+  --hit-2: #ffc145;
+  --hit-ink: #2c0903;
+  --hit-text: #ffd375;
+  --flame: #fff;
+  --sunk-bg: #6e2a20;
+  --wave-far: rgb(41 179 172 / 0.18);
+  --wave-middle: rgb(15 132 129 / 0.35);
+  --wave-near: rgb(3 46 45 / 0.85);
+  --ship-carrier: #dafff6;
+  --ship-battleship: #ffe08a;
+  --ship-cruiser: #a2f5a4;
+  --ship-submarine: #d5bfff;
+  --ship-destroyer: #ffb48c;
+}
+
+html[data-sea="monochrome"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --glow: #1e1e1e;
+  --surface: #101010;
+  --surface-2: #1e1e1e;
+  --line: #3a3a3a;
+  --ink: #ffffff;
+  --muted: #a6a6a6;
+  --accent: #ffffff;
+  --accent-ink: #000000;
+  --shadow: rgb(0 0 0 / 0.8);
+  --water-top: #333333;
+  --water: #262626;
+  --water-line: #464646;
+  --glint: rgb(255 255 255 / 0.1);
+  --miss-bg: #0e0e0e;
+  --miss-mark: #7e7e7e;
+  --ripple: #c4c4c4;
+  --hit: #e6e6e6;
+  --hit-2: #ffffff;
+  --hit-ink: #000000;
+  --hit-text: #ffffff;
+  --flame: #000;
+  --sunk-bg: #585858;
+  --wave-far: rgb(255 255 255 / 0.03);
+  --wave-middle: rgb(255 255 255 / 0.05);
+  --wave-near: rgb(24 24 24 / 0.9);
+  --ship-carrier: #ffffff;
+  --ship-battleship: #e2e2e2;
+  --ship-cruiser: #cacaca;
+  --ship-submarine: #b8b8b8;
+  --ship-destroyer: #f0f0f0;
+}
+
+@layer components {
+  [data-sea-root] {
+    --font-heading: var(--font-saira);
+  }
+
+  /* ---------- Ships ---------- */
+
+  .ship {
+    width: 100%;
+    height: auto;
+    fill: currentColor;
+  }
+
+  .ship-dark {
+    fill: color-mix(in srgb, currentColor 52%, #000);
+  }
+
+  .ship-line {
+    fill: none;
+    stroke: color-mix(in srgb, currentColor 45%, #000);
+    stroke-width: 6;
+  }
+
+  /* ---------- Page ---------- */
+
+  .game {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 1rem 0.75rem 2rem;
+    /* Explosions at the edge of the board mustn't make a phone scroll sideways. */
+    overflow-x: clip;
+  }
+
+  .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+  }
+
+  .wordmark {
+    font-family: var(--font-saira), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1rem;
+    font-stretch: 112%;
+    font-weight: 800;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .status-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .status-line p:is([data-tone="hit"], [data-tone="sunk"]) {
+    color: var(--hit-text);
+  }
+
+  /* ---------- Fleet list: a row of ships on a phone, a named list on a desktop ---------- */
+
+  .fleet {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .fleet li {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .fleet-ship {
+    position: relative;
+    display: block;
+    margin-inline: auto;
+  }
+
+  .fleet-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .fleet li[data-sunk="true"] .ship {
+    opacity: 0.35;
+    filter: grayscale(1);
+  }
+
+  .fleet li[data-sunk="true"] .fleet-ship::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 1.5px);
+    right: -3px;
+    left: -3px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--hit);
+    rotate: -10deg;
+  }
+
+  /* ---------- Attack history ---------- */
+
+  .history {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-height: 11rem;
+    margin-top: 0.5rem;
+    overflow-y: auto;
+    font-size: 0.85rem;
+  }
+
+  .history li {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.7rem;
+    background: var(--surface-2);
+    text-align: right;
+  }
+
+  .history li[data-result="miss"] {
+    color: var(--muted);
+  }
+
+  .history li[data-result="hit"] {
+    color: var(--hit-text);
+    font-weight: 600;
+  }
+
+  .history li[data-result="sunk"] {
+    background: var(--hit);
+    color: var(--hit-ink);
+    font-weight: 700;
+  }
+
+  .history li:first-child {
+    animation: history-in 0.3s ease-out;
+  }
+
+  @media (min-width: 1024px) {
+    .layout {
+      display: grid;
+      grid-template-columns: 14rem minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      align-items: start;
+      gap: 1rem 1.25rem;
+      max-width: none;
+    }
+
+    .layout > .panel {
+      grid-column: 1;
+    }
+
+    .arena {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      gap: 1.25rem;
+    }
+
+    .panel {
+      gap: 1rem;
+      padding: 1rem;
+    }
+
+    .fleet {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.6rem;
+    }
+
+    .fleet li {
+      display: grid;
+      grid-template-columns: 5rem 1fr;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .fleet-ship {
+      margin-inline: 0;
+    }
+
+    .fleet-name {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.2;
+      white-space: normal;
+    }
+
+    .fleet li[data-sunk="true"] .fleet-name {
+      text-decoration: line-through;
+    }
+
+    .history {
+      max-height: 16rem;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .game {
+      padding-inline: 1.5rem;
+    }
+
+    .wordmark {
+      font-size: 1.3rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .status-line {
+      min-width: 22rem;
+    }
+  }
+
+  /* ---------- Board ---------- */
+
+  .board-area {
+    --label: 1.25rem;
+    --gap: 3px;
+    --pad: 6px;
+    width: 100%;
+    /* Limited by the screen's height on a desktop and by its width on a phone. */
+    max-width: min(36rem, max(19rem, calc(100dvh - 13.5rem)));
+    margin-inline: auto;
+  }
+
+  .sea-board {
+    display: grid;
+    grid-template-columns: var(--label) minmax(0, 1fr);
+    grid-template-rows: var(--label) auto;
+  }
+
+  .labels {
+    display: grid;
+    place-items: center;
+    gap: var(--gap);
+    color: var(--muted);
+    font-family: var(--font-saira), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .labels-columns {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    padding-inline: var(--pad);
+  }
+
+  .labels-rows {
+    grid-template-rows: repeat(10, minmax(0, 1fr));
+    padding-block: var(--pad);
+  }
+
+  .sea-field {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: 0 28px 60px -30px var(--shadow);
+  }
+
+  .sea-grid {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: var(--gap);
+    padding: var(--pad);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Unexplored water: a gradient with two glints, placed differently from
+     square to square so it doesn't read as tiles of the same picture. */
+  .cell {
+    --glint-x: 32%;
+    --glint-y: 34%;
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 22%;
+    background:
+      radial-gradient(ellipse 42% 9% at var(--glint-x) var(--glint-y), var(--glint) 45%, transparent 100%),
+      radial-gradient(ellipse 30% 8% at calc(100% - var(--glint-x)) calc(100% - var(--glint-y)), var(--glint) 45%, transparent 100%),
+      linear-gradient(180deg, var(--water-top), var(--water));
+    box-shadow: inset 0 0 0 1px var(--water-line);
+    transition: box-shadow 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .cell:nth-child(3n) {
+    --glint-x: 62%;
+    --glint-y: 26%;
+  }
+
+  .cell:nth-child(7n + 2) {
+    --glint-x: 38%;
+    --glint-y: 68%;
+  }
+
+  .cell:nth-child(11n + 5) {
+    --glint-x: 66%;
+    --glint-y: 62%;
+  }
+
+  .sea-grid[data-live="true"] .cell[data-state="unknown"] {
+    cursor: crosshair;
+  }
+
+  @media (hover: hover) {
+    .sea-grid[data-live="true"] .cell[data-state="unknown"]:hover {
+      z-index: 1;
+      box-shadow: inset 0 0 0 2px var(--accent), 0 0 14px color-mix(in srgb, var(--accent) 65%, transparent);
+    }
+  }
+
+  .cell[data-state="miss"] {
+    background: var(--miss-bg);
+    box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.18);
+    color: var(--miss-mark);
+    animation: cell-reveal 0.35s ease-out;
+  }
+
+  .cell[data-state="hit"] {
+    z-index: 1;
+    background: radial-gradient(circle, var(--hit-2) 15%, var(--hit) 75%);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--hit) 75%, transparent);
+    color: var(--flame);
+    animation: cell-reveal 0.35s ease-out;
+  }
+
+  .cell[data-state="sunk"] {
+    background: var(--sunk-bg);
+    box-shadow: inset 0 0 0 2px var(--hit);
+    animation: cell-sink 0.45s ease-out;
+  }
+
+  .cell-mark {
+    width: 52%;
+    height: 52%;
+    animation: mark-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.6) 0.12s backwards;
+  }
+
+  .cell-flame {
+    width: 66%;
+    height: 66%;
+    animation: mark-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.6) 0.08s backwards;
+  }
+
+  /* The square a missile is heading for. */
+  .cell[data-targeted]::after {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    border: 2px dashed var(--hit-2);
+    border-radius: 50%;
+    animation: lock-on 0.5s ease-in backwards;
+  }
+
+  .sea-wrecks {
+    position: absolute;
+    inset: var(--pad);
+    z-index: 2;
+    display: grid;
+    grid-template: repeat(10, minmax(0, 1fr)) / repeat(10, minmax(0, 1fr));
+    gap: var(--gap);
+    pointer-events: none;
+  }
+
+  .wreck {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    padding: 2px;
+  }
+
+  .wreck .ship {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45));
+  }
+
+  .sea-paused {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+  }
+
+  /* ---------- The launcher under the board ---------- */
+
+  .launcher {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 3rem;
+    padding-left: var(--label);
+  }
+
+  .launcher-base {
+    position: relative;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--surface-2);
+  }
+
+  .launcher-barrel {
+    position: absolute;
+    bottom: 50%;
+    left: calc(50% - 4px);
+    width: 8px;
+    height: 22px;
+    border-radius: 4px 4px 2px 2px;
+    background: var(--accent);
+    transform-origin: 50% 100%;
+    transition: rotate 0.15s ease-out;
+  }
+
+  .launcher[data-firing] .launcher-base {
+    border-color: var(--hit-2);
+    box-shadow: 0 0 18px var(--hit-2);
+  }
+
+  .launcher[data-firing] .launcher-barrel {
+    background: var(--hit-2);
+    animation: recoil 0.25s ease-out;
+  }
+
+  /* ---------- Two boards ---------- */
+
+  .board-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 0.75rem;
+    padding: 0 0 0.35rem var(--label);
+    font-family: var(--font-saira), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+  }
+
+  .board-title span {
+    color: var(--muted);
+    font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  /* Below the two-column layout, only the board under fire is shown. */
+  @media (max-width: 1023px) {
+    .arena[data-view="own"] > [data-side="enemy"],
+    .arena[data-view="enemy"] > [data-side="own"] {
+      display: none;
+    }
+  }
+
+  /* On your board the ships stay visible, with hits burning on top of them. */
+  [data-side="own"] .cell[data-state="hit"] {
+    z-index: 3;
+    background: radial-gradient(circle, var(--hit-2) 10%, color-mix(in srgb, var(--hit) 70%, transparent) 75%);
+  }
+
+  [data-side="own"] .wreck[data-sunk="true"] {
+    filter: grayscale(0.8) brightness(0.8);
+  }
+
+  .wreck[data-revealed] .ship {
+    opacity: 0.55;
+  }
+
+  /* ---------- Placing your ships ---------- */
+
+  .setup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+
+  .setup .board-area {
+    max-width: min(36rem, max(19rem, calc(100dvh - 11.5rem)));
+  }
+
+  /* Side by side when there is room. Must stay after the rules above. */
+  @media (min-width: 1024px) {
+    .setup {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      align-items: start;
+      gap: 1.5rem;
+      max-width: 58rem;
+    }
+  }
+
+  .setup .cell[data-preview="ok"] {
+    background: color-mix(in srgb, var(--accent) 65%, var(--water));
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+
+  .setup .cell[data-preview="bad"] {
+    background: color-mix(in srgb, var(--hit) 65%, var(--water));
+    box-shadow: inset 0 0 0 2px var(--hit);
+  }
+
+  .setup .sea-grid[data-live="true"] .cell {
+    cursor: pointer;
+  }
+
+  .dock {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .dock button {
+    display: grid;
+    grid-template-columns: 5rem 1fr auto;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.45rem 0.75rem;
+    border: 2px solid transparent;
+    border-radius: 0.9rem;
+    background: var(--surface-2);
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .dock button[aria-pressed="true"] {
+    border-color: var(--accent);
+  }
+
+  .dock button[data-placed="true"] {
+    opacity: 0.6;
+  }
+
+  .dock-note {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* On a phone the ships sit in one row, so the buttons below stay on screen. */
+  @media (max-width: 639px) {
+    .dock {
+      flex-direction: row;
+    }
+
+    .dock li {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dock button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      height: 100%;
+      padding: 0.4rem 0.15rem;
+      font-size: 0.65rem;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    .dock-note {
+      display: none;
+    }
+  }
+
+  /* ---------- Missile, splash and explosion ---------- */
+
+  .feedback {
+    position: absolute;
+    inset: var(--pad);
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .missile,
+  .trail {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .missile {
+    z-index: 1;
+    width: 16px;
+    height: 32px;
+    margin: -16px 0 0 -8px;
+  }
+
+  .missile svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .trail {
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: var(--hit-2);
+  }
+
+  /* One square in size, centered on the target. Particle distances are in squares. */
+  .fx-spot {
+    position: absolute;
+    width: 10%;
+    height: 10%;
+    translate: -50% -50%;
+    container-type: size;
+  }
+
+  .fx-spot > span {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .fx-ripple {
+    inset: 0;
+    border: 2px solid var(--ripple);
+    animation: ripple 0.7s ease-out both;
+  }
+
+  .fx-drop {
+    top: 41%;
+    left: 41%;
+    width: 18%;
+    height: 18%;
+    background: var(--ripple);
+    animation: fly 0.6s cubic-bezier(0.2, 0.7, 0.4, 1) both;
+  }
+
+  .fx-flash {
+    inset: -35%;
+    background: radial-gradient(closest-side, #fff 15%, var(--hit-2) 42%, var(--hit) 68%, transparent);
+    animation: flash 0.5s ease-out both;
+  }
+
+  .fx-flash[data-big] {
+    inset: -80%;
+    animation-duration: 0.7s;
+  }
+
+  .fx-ring {
+    inset: 0;
+    border: 3px solid var(--hit-2);
+    animation: ripple 0.55s ease-out both;
+  }
+
+  .fx-spark {
+    top: 39%;
+    left: 39%;
+    width: 22%;
+    height: 22%;
+    background: var(--hit-2);
+    animation: fly 0.65s cubic-bezier(0.15, 0.7, 0.4, 1) both;
+  }
+
+  .fx-spark:nth-of-type(odd) {
+    background: var(--hit);
+  }
+
+  .banner-anchor {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border: 2px solid var(--hit);
+    border-radius: 1.25rem;
+    background: var(--surface);
+    box-shadow: 0 20px 50px -14px var(--shadow), 0 0 34px -8px var(--hit);
+    text-align: center;
+  }
+
+  /* ---------- Main menu ---------- */
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.75rem;
+    min-height: 100dvh;
+    padding: 4.5rem 1rem 3rem;
+    text-align: center;
+  }
+
+  .back-link {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .back-link:hover {
+    background: var(--surface-2);
+  }
+
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  /* Behind everything: rings, crosshairs and a slow sweep. */
+  .radar {
+    --ring: color-mix(in srgb, var(--accent) 30%, transparent);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: min(34rem, 100vw);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background:
+      linear-gradient(var(--ring), var(--ring)) center / 100% 1px no-repeat,
+      linear-gradient(var(--ring), var(--ring)) center / 1px 100% no-repeat,
+      repeating-radial-gradient(circle closest-side, transparent 0 calc(33.3% - 1px), var(--ring) 0 33.3%);
+    mask-image: radial-gradient(closest-side, #000 60%, transparent);
+    pointer-events: none;
+  }
+
+  .radar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(transparent 0 260deg, var(--ring));
+    animation: sweep 5s linear infinite;
+  }
+
+  .hero-ship {
+    width: min(13rem, 52vw);
+  }
+
+  .hero-ship .ship {
+    animation: bob 3.6s ease-in-out infinite;
+  }
+
+  .logo {
+    font-family: var(--font-saira), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(2.25rem, 10.5vw, 4.75rem);
+    font-stretch: 112%;
+    font-weight: 900;
+    line-height: 0.92;
+    text-transform: uppercase;
+    text-shadow: 0 8px 28px var(--shadow);
+  }
+
+  .logo span {
+    display: block;
+  }
+
+  /* ---------- Waves ---------- */
+
+  .ocean {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    height: 26vh;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* Each wave is one 480px swell, repeated, and one swell wider than the screen,
+     so sliding it by exactly 480px loops without a seam. */
+  .wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: calc(100% + 480px);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 100' preserveAspectRatio='none'%3E%3Cpath d='M0 24C80 0 160 0 240 24S400 48 480 24V100H0Z'/%3E%3C/svg%3E")
+      repeat-x 0 0 / 480px 100%;
+    animation: roll 14s linear infinite;
+  }
+
+  .wave-far {
+    height: 100%;
+    background: var(--wave-far);
+    animation-duration: 21s;
+  }
+
+  .wave-middle {
+    height: 70%;
+    background: var(--wave-middle);
+    animation-direction: reverse;
+  }
+
+  .wave-near {
+    height: 42%;
+    background: var(--wave-near);
+    animation-duration: 10s;
+  }
+
+  /* ---------- Dialog pieces ---------- */
+
+  .theme-dot,
+  .theme-row {
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+
+  .theme-dot {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+  }
+
+  .theme-dot[aria-pressed="true"] {
+    border-color: var(--ink);
+  }
+
+  .theme-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.9rem;
+    background: var(--surface-2);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .theme-row[aria-pressed="true"] {
+    border-color: var(--accent);
+  }
+
+  .theme-swatch {
+    flex-shrink: 0;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .switch {
+    position: relative;
+    width: 3rem;
+    height: 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface-2);
+    cursor: pointer;
+  }
+
+  .switch span {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: translate 0.18s ease;
+  }
+
+  .switch[aria-checked="true"] {
+    background: var(--accent);
+  }
+
+  .switch[aria-checked="true"] span {
+    translate: 1.25rem 0;
+    background: var(--accent-ink);
+  }
+
+  /* A ring that fills to the accuracy percentage. */
+  .meter {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 7.5rem;
+    height: 7.5rem;
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, var(--surface) 78%, transparent 80%),
+      conic-gradient(var(--accent) calc(var(--value) * 1%), var(--surface-2) 0);
+  }
+
+  .bubble {
+    position: absolute;
+    bottom: -2rem;
+    border: 2px solid var(--color);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color) 30%, transparent);
+    opacity: 0;
+    animation: rise linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .radar::after,
+    .hero-ship .ship,
+    .wave,
+    .bubble,
+    .cell,
+    .cell[data-targeted]::after,
+    .cell-mark,
+    .cell-flame,
+    .history li:first-child,
+    .launcher[data-firing] .launcher-barrel {
+      animation: none;
+    }
+
+    .fx-spot,
+    .missile,
+    .trail {
+      display: none;
+    }
+  }
+}
+
+@keyframes history-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+}
+
+@keyframes cell-reveal {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+@keyframes cell-sink {
+  40% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@keyframes lock-on {
+  from {
+    opacity: 0;
+    transform: scale(2) rotate(-120deg);
+  }
+}
+
+@keyframes recoil {
+  30% {
+    translate: 0 6px;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes fly {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: calc(var(--dx) * 100cqw) calc(var(--dy) * 100cqh);
+    scale: 0.4;
+  }
+}
+
+@keyframes sweep {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes bob {
+  50% {
+    translate: 0 -7px;
+    rotate: -1.5deg;
+  }
+}
+
+@keyframes roll {
+  to {
+    translate: -480px 0;
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    translate: 16px -55vh;
+  }
+  100% {
+    opacity: 0;
+    translate: -8px -110vh;
+  }
+}

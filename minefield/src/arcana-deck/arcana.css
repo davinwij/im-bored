@@ -1,0 +1,816 @@
+/* Arcana Deck styles. Next.js keeps a stylesheet loaded after you navigate
+   away, so every class here starts with ad- and nothing else uses them. */
+
+@layer theme, base, components, utilities;
+
+/* The palette sits on <html> so the page, the shared buttons and dialogs
+   follow it. Outside any layer so it wins over the site's own variables. */
+html[data-arcana] {
+  color-scheme: dark;
+  --bg: #15121d;
+  --glow: #2a1f3d;
+  --surface: #211b2b;
+  --surface-2: #2b2338;
+  --line: #3d3250;
+  --ink: #f3ebdd;
+  --muted: #a99db8;
+  --accent: #d6b36a;
+  --accent-ink: #1f1607;
+  --shadow: rgb(4 2 10 / 0.75);
+  --purple: #7654a5;
+  --crimson: #b74a55;
+  --cream: #f3ebdd;
+  --paper: #f3ebdd;
+  --paper-2: #e6dac4;
+  --points: #d6b36a;
+  --mult: #b74a55;
+  --common: #8f8a9c;
+  --uncommon: #4fa889;
+  --rare: #5b8fd6;
+  --epic: #9b6ad8;
+  --legendary: #e2b552;
+  background: var(--bg);
+}
+
+[data-arcana-root] {
+  --font-heading: var(--font-cinzel);
+}
+
+@layer components {
+  .ad-page {
+    position: relative;
+    min-height: 100dvh;
+    overflow-x: clip;
+    background:
+      radial-gradient(60rem 40rem at 50% -10%, var(--glow), transparent 70%),
+      radial-gradient(40rem 30rem at 100% 100%, rgb(183 74 85 / 0.08), transparent 70%),
+      var(--bg);
+    color: var(--ink);
+  }
+
+  /* Drifting motes of gold dust behind everything. */
+  .ad-motes {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .ad-motes span {
+    position: absolute;
+    bottom: -1rem;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+    box-shadow: 0 0 6px 1px rgb(214 179 106 / 0.6);
+    animation: ad-rise linear infinite;
+  }
+
+  @keyframes ad-rise {
+    0% { transform: translate(0, 0); opacity: 0; }
+    15% { opacity: 0.55; }
+    85% { opacity: 0.35; }
+    100% { transform: translate(var(--drift, 2rem), -105vh); opacity: 0; }
+  }
+
+  .ad-title {
+    font-family: var(--font-cinzel), serif;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Cards ---------- */
+
+  .ad-card {
+    --w: var(--card-w, 5.5rem);
+    position: relative;
+    flex-shrink: 0;
+    width: var(--w);
+    aspect-ratio: 5 / 7;
+    container-type: inline-size;
+    border-radius: calc(var(--w) * 0.08);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ad-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    background:
+      radial-gradient(120% 80% at 50% 0%, #fbf5ea, transparent 70%),
+      linear-gradient(160deg, var(--paper), var(--paper-2));
+    color: var(--suit);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.5) inset,
+      0 8px 18px -8px rgb(0 0 0 / 0.7),
+      0 0 0 1px rgb(0 0 0 / 0.25);
+  }
+
+  /* The thin gold frame inside the edge. */
+  .ad-face::before {
+    content: "";
+    position: absolute;
+    inset: 5cqw;
+    border: 1px solid rgb(166 128 52 / 0.55);
+    border-radius: 4cqw;
+    pointer-events: none;
+  }
+
+  .ad-index {
+    position: absolute;
+    top: 7cqw;
+    left: 8cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    font-family: var(--font-cinzel), serif;
+    font-weight: 700;
+    font-size: 22cqw;
+  }
+
+  .ad-index svg {
+    width: 15cqw;
+    margin-top: 2cqw;
+  }
+
+  .ad-index.ad-flip {
+    top: auto;
+    left: auto;
+    right: 8cqw;
+    bottom: 7cqw;
+    rotate: 180deg;
+  }
+
+  .ad-glyph {
+    position: absolute;
+    inset: 30% 22% 26%;
+    display: grid;
+    place-items: center;
+  }
+
+  .ad-glyph svg {
+    width: 100%;
+    filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.6));
+  }
+
+  /* J, Q, K and the Ace: an arched frame with the letter inside. */
+  .ad-court {
+    position: absolute;
+    inset: 24% 20% 18%;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid currentColor;
+    border-radius: 50% 50% 6cqw 6cqw / 32% 32% 6cqw 6cqw;
+    background: color-mix(in srgb, var(--suit) 9%, transparent);
+  }
+
+  .ad-court b {
+    font-family: var(--font-cinzel), serif;
+    font-size: 34cqw;
+    line-height: 1;
+  }
+
+  .ad-court svg {
+    position: absolute;
+    bottom: 8cqw;
+    width: 18cqw;
+  }
+
+  .ad-ace-ring {
+    border-radius: 50%;
+    border-style: double;
+    border-width: 4px;
+    inset: 26% 14% 26%;
+    aspect-ratio: 1;
+    margin: auto;
+  }
+
+  /* Modifier badge, top right. */
+  .ad-mod {
+    position: absolute;
+    top: 6cqw;
+    right: 6cqw;
+    display: grid;
+    place-items: center;
+    width: 24cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--purple);
+    color: var(--cream);
+    box-shadow: 0 0 0 1.5px var(--paper), 0 0 10px rgb(118 84 165 / 0.8);
+  }
+
+  .ad-mod svg {
+    width: 62%;
+  }
+
+  .ad-level {
+    position: absolute;
+    left: 50%;
+    bottom: 6cqw;
+    display: flex;
+    gap: 2cqw;
+    translate: -50% 0;
+  }
+
+  .ad-level i {
+    width: 5cqw;
+    aspect-ratio: 1;
+    rotate: 45deg;
+    background: #a68034;
+  }
+
+  .ad-bonus {
+    position: absolute;
+    left: 7cqw;
+    bottom: 6cqw;
+    font-size: 11cqw;
+    font-weight: 800;
+    color: #3f7d45;
+  }
+
+  /* Upgrades. */
+  .ad-up-foil .ad-face::after,
+  .ad-up-holographic .ad-face::after,
+  .ad-up-corrupted .ad-face::after,
+  .ad-up-ancient .ad-face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  .ad-up-foil .ad-face::after {
+    mix-blend-mode: screen;
+    background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.55) 45%, rgb(190 220 255 / 0.4) 52%, transparent 65%);
+    background-size: 250% 100%;
+    animation: ad-sheen 4s ease-in-out infinite;
+  }
+
+  .ad-up-holographic .ad-face::after {
+    mix-blend-mode: color;
+    opacity: 0.35;
+    background: conic-gradient(from 0deg, #ff6b9d, #ffd66b, #6bffb8, #6bc4ff, #c06bff, #ff6b9d);
+  }
+
+  .ad-up-golden .ad-face {
+    box-shadow: 0 0 0 2px #c9a24a, 0 0 14px rgb(214 179 106 / 0.7), 0 8px 18px -8px rgb(0 0 0 / 0.7);
+  }
+
+  .ad-up-corrupted .ad-face::after {
+    background:
+      radial-gradient(circle at 70% 30%, transparent 30%, rgb(120 20 40 / 0.35) 75%),
+      repeating-linear-gradient(62deg, transparent 0 18px, rgb(90 10 30 / 0.35) 18px 19px);
+  }
+
+  .ad-up-ancient .ad-face::after {
+    background: linear-gradient(180deg, rgb(140 110 70 / 0.35), rgb(90 70 40 / 0.45));
+  }
+
+  @keyframes ad-sheen {
+    0%, 100% { background-position: 100% 0; }
+    50% { background-position: 0 0; }
+  }
+
+  .ad-back {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(circle at 50% 50%, transparent 22%, rgb(214 179 106 / 0.5) 23% 24%, transparent 25%),
+      repeating-conic-gradient(from 22.5deg, rgb(214 179 106 / 0.18) 0 12.5%, transparent 12.5% 25%),
+      linear-gradient(160deg, #3a2758, #1d1430);
+    box-shadow: 0 0 0 1px rgb(214 179 106 / 0.45) inset, 0 8px 18px -8px rgb(0 0 0 / 0.7);
+  }
+
+  /* States in the hand and on the table. */
+  .ad-hand-card {
+    cursor: pointer;
+    transition: filter 0.15s;
+  }
+
+  .ad-hand-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .ad-hand-card[data-selected="true"] .ad-face {
+    box-shadow: 0 0 0 2px var(--accent), 0 0 22px rgb(214 179 106 / 0.55), 0 14px 24px -10px rgb(0 0 0 / 0.8);
+  }
+
+  .ad-order {
+    position: absolute;
+    top: -0.6rem;
+    left: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .ad-table-card[data-member="false"] {
+    filter: saturate(0.6) brightness(0.8);
+  }
+
+  .ad-table-card[data-active="true"] .ad-face {
+    box-shadow: 0 0 0 2px var(--accent), 0 0 30px rgb(214 179 106 / 0.8);
+  }
+
+  /* A number floating up from whatever just scored. */
+  .ad-float {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    z-index: 5;
+    padding: 0.1rem 0.45rem;
+    translate: -50% 0;
+    border-radius: 0.4rem;
+    font-weight: 800;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    pointer-events: none;
+    color: var(--accent-ink);
+    background: var(--points);
+    box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.8);
+  }
+
+  .ad-float[data-kind="mult"] {
+    background: var(--mult);
+    color: var(--cream);
+  }
+
+  .ad-float[data-kind="factor"] {
+    background: var(--cream);
+    color: var(--mult);
+  }
+
+  .ad-float[data-kind="coins"] {
+    background: #e7c45a;
+  }
+
+  .ad-float[data-kind="note"] {
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+
+  /* ---------- Layout ---------- */
+
+  .ad-game {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: 100dvh;
+    max-width: 82rem;
+    margin: 0 auto;
+    padding: 0.6rem 0.75rem max(0.6rem, env(safe-area-inset-bottom));
+  }
+
+  .ad-board {
+    display: grid;
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 0.6rem;
+  }
+
+  .ad-panel {
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+  }
+
+  .ad-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 0;
+    padding: 0.5rem;
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(70% 60% at 50% 50%, rgb(118 84 165 / 0.22), transparent 70%),
+      repeating-radial-gradient(circle at 50% 50%, transparent 0 46px, rgb(214 179 106 / 0.05) 46px 47px);
+  }
+
+  .ad-played {
+    --card-w: clamp(3.4rem, 15vw, 6rem);
+    display: flex;
+    justify-content: center;
+    gap: clamp(0.3rem, 1.2vw, 0.8rem);
+    min-height: calc(var(--card-w) * 1.4);
+  }
+
+  .ad-hand {
+    --card-w: clamp(3.6rem, 17vw, 6.4rem);
+    --overlap: calc(var(--card-w) * -0.38);
+    display: flex;
+    justify-content: safe center;
+    padding: 1.9rem 0.5rem 0.3rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .ad-hand > * + * {
+    margin-left: var(--overlap);
+  }
+
+  .ad-hand::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ad-actions {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .ad-big {
+    height: 3.1rem;
+    border-radius: 0.9rem;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+
+  /* Points × Mult. */
+  .ad-equation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .ad-medal {
+    min-width: 4.6rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.7rem;
+    text-align: center;
+    font-family: var(--font-cinzel), serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ad-medal-points {
+    background: linear-gradient(180deg, #e2c27d, #b8913f);
+    color: #241806;
+  }
+
+  .ad-medal-mult {
+    background: linear-gradient(180deg, #c9606a, #8f2f3a);
+    color: var(--cream);
+  }
+
+  .ad-progress {
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--surface-2);
+  }
+
+  .ad-progress > div {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--purple), var(--accent));
+  }
+
+  /* Relics and Arcana. */
+  .ad-shelf {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 0.35rem 0.2rem;
+    scrollbar-width: none;
+  }
+
+  .ad-relic {
+    --tone: var(--common);
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    border: 2px solid var(--tone);
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--tone) 35%, var(--surface-2)), var(--surface));
+    color: var(--cream);
+    cursor: pointer;
+  }
+
+  .ad-relic svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .ad-relic[data-active="true"] {
+    box-shadow: 0 0 0 3px rgb(214 179 106 / 0.35), 0 0 18px var(--tone);
+  }
+
+  [data-rarity="uncommon"] { --tone: var(--uncommon); }
+  [data-rarity="rare"] { --tone: var(--rare); }
+  [data-rarity="epic"] { --tone: var(--epic); }
+  [data-rarity="legendary"] { --tone: var(--legendary); }
+
+  .ad-arcana {
+    --tone: var(--common);
+    --w: var(--arcana-w, 4.2rem);
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: var(--w);
+    aspect-ratio: 5 / 8;
+    padding: 0.35rem 0.2rem;
+    border-radius: 0.55rem;
+    border: 1.5px solid color-mix(in srgb, var(--accent) 70%, transparent);
+    background:
+      radial-gradient(90% 60% at 50% 40%, color-mix(in srgb, var(--tone) 30%, transparent), transparent),
+      linear-gradient(180deg, #2f2243, #18111f);
+    color: var(--accent);
+    text-align: center;
+    cursor: pointer;
+    container-type: inline-size;
+  }
+
+  .ad-arcana::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgb(214 179 106 / 0.25);
+    border-radius: 0.4rem;
+    pointer-events: none;
+  }
+
+  .ad-arcana .ad-numeral {
+    font-family: var(--font-cinzel), serif;
+    font-size: 15cqw;
+    font-weight: 700;
+  }
+
+  .ad-arcana svg {
+    width: 40cqw;
+    height: 40cqw;
+  }
+
+  .ad-arcana .ad-arcana-name {
+    font-family: var(--font-cinzel), serif;
+    font-size: 11cqw;
+    line-height: 1.1;
+    color: var(--cream);
+  }
+
+  .ad-arcana[data-active="true"] {
+    box-shadow: 0 0 0 2px var(--accent), 0 0 22px rgb(214 179 106 / 0.6);
+  }
+
+  .ad-arcana[data-empty="true"] {
+    border-style: dashed;
+    border-color: var(--line);
+    background: transparent;
+    color: var(--muted);
+    cursor: default;
+  }
+
+  /* A tooltip that opens on hover, keyboard focus, or a tap. */
+  .ad-tip {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    z-index: 30;
+    width: 15rem;
+    max-width: 80vw;
+    padding: 0.7rem 0.8rem;
+    translate: calc(-50% + var(--tip-dx, 0px)) 0;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--surface);
+    color: var(--ink);
+    text-align: left;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    box-shadow: 0 18px 40px -16px var(--shadow);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s;
+  }
+
+  .ad-tip-up .ad-tip {
+    top: auto;
+    bottom: calc(100% + 0.5rem);
+  }
+
+  .ad-tip-host:hover .ad-tip,
+  .ad-tip-host:focus-visible .ad-tip,
+  .ad-tip-host[data-open="true"] .ad-tip {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .ad-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 99px;
+    background: var(--surface-2);
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .ad-rule {
+    border-left: 3px solid var(--crimson);
+    padding-left: 0.6rem;
+  }
+
+  /* Shop and full-screen panels. */
+  .ad-screen {
+    position: relative;
+    z-index: 1;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 2.5rem;
+  }
+
+  .ad-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.8rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, translate 0.15s;
+  }
+
+  .ad-tile:hover {
+    border-color: var(--accent);
+    translate: 0 -2px;
+  }
+
+  .ad-tile[data-sold="true"] {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .ad-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 99px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 800;
+    font-size: 0.8rem;
+  }
+
+  .ad-deck-grid {
+    --card-w: 3.6rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--card-w), 1fr));
+    gap: 0.45rem;
+    justify-items: center;
+  }
+
+  .ad-logo {
+    font-family: var(--font-cinzel), serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 11vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: 0.06em;
+    background: linear-gradient(180deg, #f1dca6 10%, #c99a45 60%, #8a6524);
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 18px rgb(214 179 106 / 0.25));
+  }
+
+  .ad-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    height: 3rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .ad-menu-button:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+
+  .ad-menu-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .ad-menu-button[data-primary="true"] {
+    border-color: transparent;
+    background: linear-gradient(180deg, #e2c27d, #b8913f);
+    color: #241806;
+  }
+
+  .ad-toasts {
+    position: fixed;
+    top: max(0.75rem, env(safe-area-inset-top));
+    left: 50%;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    translate: -50% 0;
+    pointer-events: none;
+    width: max-content;
+    max-width: 92vw;
+  }
+
+  .ad-toast {
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--surface);
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 14px 30px -14px var(--shadow);
+  }
+
+  .ad-toast[data-tone="error"] { border-color: var(--crimson); }
+  .ad-toast[data-tone="good"] { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- Wider screens ---------- */
+
+  @media (min-width: 768px) {
+    .ad-hand {
+      --overlap: calc(var(--card-w) * -0.12);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ad-board {
+      grid-template-columns: 15rem 1fr 14rem;
+      grid-template-rows: 1fr;
+    }
+
+    .ad-hand {
+      --card-w: clamp(4.5rem, 7vw, 6.6rem);
+      --overlap: 0.4rem;
+    }
+
+    .ad-relic {
+      width: 2.9rem;
+      height: 2.9rem;
+    }
+
+    .ad-shelf {
+      flex-wrap: wrap;
+      overflow: visible;
+    }
+  }
+
+  /* Short screens: smaller cards so the hand and buttons still fit. */
+  @media (max-height: 760px) {
+    .ad-hand { --card-w: clamp(3.4rem, min(17.5vw, 9.5dvh), 6rem); }
+    .ad-played { --card-w: clamp(3.2rem, min(15vw, 9dvh), 5.4rem); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ad-motes { display: none; }
+    .ad-up-foil .ad-face::after { animation: none; }
+  }
+}

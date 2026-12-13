@@ -1,0 +1,535 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-flag: var(--flag);
+  --color-boom: var(--boom);
+  --color-star: var(--star);
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading, var(--font-oxanium)), ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 18px 40px -22px var(--shadow);
+  --shadow-pop: 0 30px 70px -20px var(--shadow);
+}
+
+/* ---------- Themes ----------
+   Adding a theme: add a block here and an entry in src/lib/themes.ts.
+   --n1 to --n8 are the classic number colors, tuned for each background. */
+
+:root,
+[data-theme="midnight"] {
+  color-scheme: dark;
+  --bg: #0b1129;
+  --glow: #1a2961;
+  --surface: #131b3b;
+  --surface-2: #1c2751;
+  --line: #2b3869;
+  --ink: #ebf0ff;
+  --muted: #9aa8d6;
+  --accent: #3d93ff;
+  --accent-ink: #030d26;
+  --shadow: rgb(1 4 18 / 0.75);
+  --tile-top: #4b5d92;
+  --tile: #3c4c7b;
+  --tile-edge: #232e55;
+  --open: #151e42;
+  --open-line: #25315f;
+  --mine-bg: #46254f;
+  --flag: #ff7a7a;
+  --boom: #e5304a;
+  --warn: #ffc53d;
+  --star: #ffc53d;
+  --n1: #6cb0ff;
+  --n2: #5fd996;
+  --n3: #ff7d7d;
+  --n4: #aea6ff;
+  --n5: #f18aa6;
+  --n6: #48d8d0;
+  --n7: #e4e9f7;
+  --n8: #98a3c2;
+}
+
+[data-theme="ocean"] {
+  color-scheme: light;
+  --bg: #d8eefc;
+  --glow: #f3fbff;
+  --surface: #f6fcff;
+  --surface-2: #e3f3fd;
+  --line: #bddff3;
+  --ink: #0a2a44;
+  --muted: #416079;
+  --accent: #06b6d4;
+  --accent-ink: #022229;
+  --shadow: rgb(20 93 140 / 0.35);
+  --tile-top: #bee3fa;
+  --tile: #a3d6f5;
+  --tile-edge: #62abdb;
+  --open: #f2faff;
+  --open-line: #cfe8f8;
+  --mine-bg: #ffdcdf;
+  --flag: #c81a34;
+  --boom: #d93a40;
+  --warn: #9a4d00;
+  --star: #eb9b00;
+  --n1: #175cd3;
+  --n2: #11763a;
+  --n3: #cb1d2b;
+  --n4: #1f2d8a;
+  --n5: #8f1c1c;
+  --n6: #0b6f7f;
+  --n7: #28333d;
+  --n8: #5f6c79;
+}
+
+[data-theme="forest"] {
+  color-scheme: dark;
+  --bg: #0e1c17;
+  --glow: #1f3f2e;
+  --surface: #152a21;
+  --surface-2: #1d382c;
+  --line: #2d503f;
+  --ink: #ebf6ee;
+  --muted: #9ec0ac;
+  --accent: #a3e635;
+  --accent-ink: #132307;
+  --shadow: rgb(2 10 6 / 0.75);
+  --tile-top: #4a7a5e;
+  --tile: #3c664e;
+  --tile-edge: #213f2e;
+  --open: #14271e;
+  --open-line: #264434;
+  --mine-bg: #4d2a20;
+  --flag: #ffab88;
+  --boom: #d9402f;
+  --warn: #ffd166;
+  --star: #ffd166;
+  --n1: #7fc1ff;
+  --n2: #8be58f;
+  --n3: #ff8c82;
+  --n4: #b9b3ff;
+  --n5: #f59db4;
+  --n6: #5fe1cf;
+  --n7: #eef5ef;
+  --n8: #9db3a6;
+}
+
+[data-theme="sunset"] {
+  color-scheme: light;
+  --bg: #ffe4d2;
+  --glow: #fff4ea;
+  --surface: #fff8f3;
+  --surface-2: #ffeade;
+  --line: #f8cbb0;
+  --ink: #45200e;
+  --muted: #85503a;
+  --accent: #f4651f;
+  --accent-ink: #1f0900;
+  --shadow: rgb(160 66 22 / 0.33);
+  --tile-top: #ffc29e;
+  --tile: #ffae80;
+  --tile-edge: #d9713f;
+  --open: #fff6ef;
+  --open-line: #fadbc9;
+  --mine-bg: #ffd3cf;
+  --flag: #960c28;
+  --boom: #cc1f29;
+  --warn: #8f4100;
+  --star: #ec8f00;
+  --n1: #1a56c4;
+  --n2: #18703a;
+  --n3: #c21f26;
+  --n4: #26307f;
+  --n5: #861b1b;
+  --n6: #0c6a74;
+  --n7: #33302e;
+  --n8: #6f655f;
+}
+
+[data-theme="neon"] {
+  color-scheme: dark;
+  --bg: #14082b;
+  --glow: #3b1468;
+  --surface: #200f41;
+  --surface-2: #2c1756;
+  --line: #48267f;
+  --ink: #f7eeff;
+  --muted: #bca7e0;
+  --accent: #ff4fb8;
+  --accent-ink: #24001a;
+  --shadow: rgb(6 0 18 / 0.75);
+  --tile-top: #6b3ab4;
+  --tile: #582d99;
+  --tile-edge: #33165f;
+  --open: #1b0b36;
+  --open-line: #361b61;
+  --mine-bg: #571a4e;
+  --flag: #ffe14d;
+  --boom: #e8195a;
+  --warn: #ffe14d;
+  --star: #ffe14d;
+  --n1: #5ecbff;
+  --n2: #5dffa9;
+  --n3: #ff7b90;
+  --n4: #b7a6ff;
+  --n5: #ff9bd6;
+  --n6: #3ff0e0;
+  --n7: #f3ecff;
+  --n8: #ac9dcb;
+}
+
+[data-theme="graphite"] {
+  color-scheme: light;
+  --bg: #e8eaee;
+  --glow: #f8f9fb;
+  --surface: #ffffff;
+  --surface-2: #eef0f3;
+  --line: #d5d9e0;
+  --ink: #171a20;
+  --muted: #565e6b;
+  --accent: #ffb000;
+  --accent-ink: #1e1400;
+  --shadow: rgb(36 45 62 / 0.28);
+  --tile-top: #d2d7de;
+  --tile: #c1c7d0;
+  --tile-edge: #8b93a1;
+  --open: #fafbfc;
+  --open-line: #dfe2e7;
+  --mine-bg: #ffded3;
+  --flag: #b8330a;
+  --boom: #d62f2f;
+  --warn: #8f4500;
+  --star: #ec9a00;
+  --n1: #1a5ad0;
+  --n2: #137338;
+  --n3: #c92a2a;
+  --n4: #232f86;
+  --n5: #8a1c1c;
+  --n6: #0b6e78;
+  --n7: #2d323b;
+  --n8: #676e7a;
+}
+
+/* ---------- Base ---------- */
+
+html {
+  background: var(--bg);
+}
+
+body {
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* The glow has its own fixed layer, because `background-attachment: fixed`
+   repaints the whole page on every scroll frame. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(900px 560px at 50% 0%, var(--glow), transparent 70%);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Board ---------- */
+
+.board-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 4px 4px 18px;
+}
+
+.board-tray {
+  width: max-content;
+  margin-inline: auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 24px 50px -28px var(--shadow);
+}
+
+.board {
+  --depth: max(2px, calc(var(--tile-size) * 0.09));
+  display: grid;
+  gap: max(3px, calc(var(--tile-size) * 0.1));
+  padding-bottom: var(--depth);
+}
+
+.board[data-status="paused"] {
+  filter: blur(12px) saturate(0.6);
+  pointer-events: none;
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--tile-size);
+  height: var(--tile-size);
+  border-radius: calc(var(--tile-size) * 0.24);
+  font-family: var(--font-oxanium), ui-sans-serif, system-ui, sans-serif;
+  font-size: calc(var(--tile-size) * 0.62);
+  font-weight: 800;
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  animation: tile-in 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.35) var(--delay, 0ms) backwards;
+}
+
+.tile > * {
+  position: relative;
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+
+.tile > :where(.shockwave, .spark) {
+  grid-area: auto;
+  position: absolute;
+}
+
+/* Hidden tiles are raised keys: a lit face over a darker bottom edge.
+   The cap (::before) is the same face, shrinking away when a tile is revealed. */
+.tile[data-open="false"],
+.tile[data-open="true"]:not([data-exploded])::before {
+  background: linear-gradient(180deg, var(--tile-top), var(--tile));
+  box-shadow: 0 var(--depth) 0 var(--tile-edge), inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+
+.tile[data-open="true"]:not([data-exploded])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: cap-out 0.24s ease-out var(--reveal, 0ms) both;
+}
+
+.board[data-live="true"] .tile[data-open="false"] {
+  cursor: pointer;
+}
+
+/* Hover is an outline with no transition. Lifting or brightening tiles made
+   the browser redo work for the whole board as the mouse moved across it. */
+@media (hover: hover) {
+  .board[data-live="true"] .tile[data-open="false"]:hover {
+    box-shadow: 0 var(--depth) 0 var(--tile-edge), inset 0 0 0 2px var(--accent);
+  }
+}
+
+.board[data-live="true"] .tile[data-open="false"]:active {
+  translate: 0 var(--depth);
+  box-shadow: 0 0 0 var(--tile-edge), inset 0 2px 5px rgb(0 0 0 / 0.22);
+}
+
+/* Revealed tiles sit flat. */
+.tile[data-open="true"] {
+  background: var(--open);
+  box-shadow: inset 0 0 0 1px var(--open-line);
+}
+
+.board[data-live="true"] .tile[data-number] {
+  cursor: pointer;
+}
+
+.tile[data-mine] {
+  background: var(--mine-bg);
+}
+
+.tile[data-exploded] {
+  z-index: 2;
+  background: var(--boom);
+  color: #fff;
+}
+
+.tile[data-wrong] {
+  background: color-mix(in srgb, var(--warn) 22%, var(--open));
+  box-shadow: inset 0 0 0 2px var(--warn);
+  color: var(--warn);
+}
+
+.tile-icon {
+  display: grid;
+  place-items: center;
+}
+
+.mine-pulse {
+  display: grid;
+  animation: mine-pulse 1.1s ease-in-out var(--reveal, 0ms) 3;
+}
+
+.shockwave {
+  inset: 0;
+  border: 3px solid var(--boom);
+  border-radius: 999px;
+}
+
+.spark {
+  top: 37%;
+  left: 37%;
+  width: 26%;
+  height: 26%;
+  border-radius: 999px;
+  background: var(--warn);
+}
+
+.board[data-status="won"] .tile {
+  animation: tile-cheer 0.55s ease calc(var(--delay, 0ms) + 150ms) backwards;
+}
+
+/* Every tile that moves or fades gets its own graphics layer, and hundreds of
+   them stutter. So boards bigger than Easy skip the entrance and victory waves,
+   and their cascades and mines appear in steps without tweening. */
+.board[data-large="true"] .tile,
+.board[data-large="true"] .mine-pulse {
+  animation: none;
+}
+
+.board[data-large="true"] .tile[data-open="true"]:not([data-exploded])::before {
+  animation: cap-hide 1ms linear var(--reveal, 0ms) forwards;
+}
+
+.board[data-large="true"] :is(.tile-number, .tile-mine, .tile-warning) {
+  animation: show 1ms linear var(--reveal, 0ms) backwards;
+}
+
+@keyframes cap-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes show {
+  from {
+    visibility: hidden;
+  }
+}
+
+/* Tile contents animate in CSS, which stays smooth when many open at once. */
+.tile-number {
+  animation: pop-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.6) calc(var(--reveal, 0ms) + 60ms) backwards;
+}
+
+.tile-warning {
+  animation: pop-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.6) var(--reveal, 0ms) backwards;
+}
+
+.tile-mine {
+  animation: mine-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.5) var(--reveal, 0ms) backwards;
+}
+
+.tile-flag {
+  animation: flag-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.5) backwards;
+}
+
+/* On a win, the remaining flags land in a wave across the board. */
+.board[data-status="won"] .tile-flag {
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes cap-out {
+  to {
+    opacity: 0;
+    transform: scale(0.4);
+    visibility: hidden;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+@keyframes mine-in {
+  from {
+    transform: scale(0) rotate(-90deg);
+  }
+}
+
+@keyframes flag-in {
+  from {
+    opacity: 0;
+    transform: translateY(-110%) scale(1.6) rotate(-30deg);
+  }
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+}
+
+@keyframes tile-cheer {
+  40% {
+    transform: translateY(-16%) scale(1.08);
+    filter: brightness(1.35);
+  }
+}
+
+@keyframes mine-pulse {
+  50% {
+    transform: scale(1.16);
+  }
+}
+
+/* ---------- Theme switch: new colors wipe out from the click ---------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-wipe 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes theme-wipe {
+  from {
+    clip-path: circle(0 at var(--wipe-x, 50%) var(--wipe-y, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--wipe-x, 50%) var(--wipe-y, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .board[data-status="won"] .tile,
+  .tile-number,
+  .tile-warning,
+  .tile-mine,
+  .tile-flag,
+  .mine-pulse {
+    animation: none;
+  }
+
+  .tile[data-open="true"]:not([data-exploded])::before {
+    display: none;
+  }
+}
