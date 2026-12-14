@@ -8,6 +8,7 @@ import { HUMAN, PLAYER_NAMES } from "../store/gameStore";
 import type { Personality, PlayerView, Seat } from "../types/mahjong";
 import { MahjongTile } from "./MahjongTile";
 import { Melds } from "./Melds";
+import { Wall } from "./Wall";
 
 /** East AI at the top, North AI on the left, West AI on the right. */
 const POSITIONS: { seat: Seat; area: string }[] = [
@@ -108,6 +109,7 @@ export function MahjongTable(props: Props) {
         </div>
       ))}
       <div className="mj-center">
+        <Wall view={view} />
         <div className="mj-info">
           <span>{WIND_NAMES[view.roundWind]} round</span>
           {rounds && <span>{rounds}</span>}

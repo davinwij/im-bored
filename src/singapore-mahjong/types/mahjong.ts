@@ -139,6 +139,8 @@ export interface RoundState {
   ruleset: Ruleset;
   seed: number;
   wall: TileId[];
+  /** Replacement tiles taken from the back of the wall. */
+  drawnBack: number;
   players: PlayerState[];
   dealer: Seat;
   /** 0 East, 1 South, 2 West, 3 North. */
@@ -178,6 +180,9 @@ export interface PlayerView {
   turn: Seat;
   /** Tiles that can still be drawn. */
   wallLeft: number;
+  /** Tiles still standing in the wall, dead wall included. */
+  wallTiles: number;
+  drawnBack: number;
   discardCount: number;
   hand: TileId[];
   drawn: TileId | null;

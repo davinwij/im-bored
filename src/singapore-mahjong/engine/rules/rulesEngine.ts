@@ -65,6 +65,7 @@ export function createRound({ ruleset, seed, dealer, roundWind, wall }: RoundOpt
     ruleset,
     seed,
     wall: wall ? wall.slice() : shuffle(tileSet(ruleset.animals), seededRng(seed)),
+    drawnBack: 0,
     players: SEATS.map(() => ({ hand: [], melds: [], flowers: [], discards: [], river: [] })),
     dealer,
     roundWind,
@@ -91,6 +92,7 @@ export function createRound({ ruleset, seed, dealer, roundWind, wall }: RoundOpt
       p.flowers.push(p.hand[i]);
       emit(s, "flower", seat, p.hand[i]);
       p.hand[i] = s.wall.pop()!;
+      s.drawnBack++;
     }
     p.hand = sortTiles(p.hand);
   }
@@ -115,6 +117,7 @@ function draw(s: RoundState, seat: Seat, replacement: boolean) {
   for (;;) {
     if (wallLeft(s) === 0) return exhaust(s);
     const tile = fromBack ? s.wall.pop()! : s.wall.shift()!;
+    if (fromBack) s.drawnBack++;
     if (!isBonus(tile)) {
       s.players[seat].hand.push(tile);
       s.drawn = tile;
@@ -394,6 +397,8 @@ export function playerView(s: RoundState, seat: Seat): PlayerView {
     phase: s.phase,
     turn: s.turn,
     wallLeft: wallLeft(s),
+    wallTiles: s.wall.length,
+    drawnBack: s.drawnBack,
     discardCount: s.discardCount,
     hand: s.players[seat].hand.slice(),
     drawn: s.turn === seat ? s.drawn : null,
