@@ -23,6 +23,13 @@ export default function manifest(): MetadataRoute.Manifest {
       { name: "Sea Battlefield", url: "/sea-battlefield" },
       { name: "Blackjack", url: "/blackjack" },
       { name: "Arcana Deck", url: "/arcana-deck" },
+      { name: "Plinko", url: "/plinko" },
+      { name: "Singapore Mahjong", url: "/singapore-mahjong" },
+      {
+        name: "Train Dispatcher",
+        url: "/train-dispatcher",
+        icons: [{ src: "/icons/train-dispatcher.png", sizes: "512x512", type: "image/png" }],
+      },
     ],
   };
 }

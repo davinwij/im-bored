@@ -154,6 +154,120 @@ function ArcanaArt() {
   );
 }
 
+/** A few rows of pegs, a ball on its way down and the slots below. */
+function PlinkoArt() {
+  const rows = [3, 4, 5, 6];
+  return (
+    <svg viewBox="0 0 236 148" aria-hidden="true">
+      {rows.flatMap((count, r) =>
+        Array.from({ length: count }, (_, i) => (
+          <circle
+            key={`${r}-${i}`}
+            cx={118 + (i - (count - 1) / 2) * 34}
+            cy={16 + r * 24}
+            r="4.5"
+            fill="#dfe5ff"
+            opacity="0.92"
+          />
+        )),
+      )}
+      <path d="M118 -2v3" stroke="#39d9ff" strokeWidth="2" />
+      <path d="M126 28c6 10 4 22-4 30" stroke="#39d9ff" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.35" />
+      <circle cx="118" cy="62" r="7" fill="#39d9ff" />
+      <circle cx="116" cy="60" r="2.4" fill="#fff" opacity="0.9" />
+      {[
+        ["#ffd166", "10x"],
+        ["#ff5da2", "5x"],
+        ["#7c5cfc", "2x"],
+        ["#39d9ff", "1x"],
+        ["#5f6a8f", ".5x"],
+        ["#39d9ff", "1x"],
+        ["#7c5cfc", "2x"],
+        ["#ff5da2", "5x"],
+        ["#ffd166", "10x"],
+      ].map(([color, label], i) => (
+        <g key={i} transform={`translate(${i * 26.2} 112)`}>
+          <rect x="1" y="0" width="24" height="30" rx="5" fill={color} opacity="0.3" />
+          <rect x="1" y="26" width="24" height="4" rx="2" fill={color} />
+          <text x="13" y="17" textAnchor="middle" className="hub-slot" fill="#fff">
+            {label}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Four ivory tiles fanned over the felt: the three dragons and a wind. */
+function MahjongArt() {
+  const tiles = [
+    { x: 22, y: 40, tilt: -12, text: "東", color: "#232323" },
+    { x: 70, y: 28, tilt: -4, text: "中", color: "#b3261e" },
+    { x: 118, y: 28, tilt: 4, text: "發", color: "#14693c" },
+    { x: 166, y: 40, tilt: 12, text: "", color: "#1d4f91" },
+  ];
+  return (
+    <svg viewBox="0 0 236 148" aria-hidden="true">
+      <circle cx="118" cy="74" r="62" fill="none" stroke="#dcb45c" strokeOpacity="0.35" strokeWidth="1.5" />
+      {tiles.map((t) => (
+        <g key={t.x} transform={`translate(${t.x} ${t.y}) rotate(${t.tilt} 23 32)`}>
+          <rect y="4" width="46" height="64" rx="7" fill="#b9a979" />
+          <rect width="46" height="64" rx="7" fill="#f8f1de" />
+          {t.text ? (
+            <text x="23" y="43" textAnchor="middle" fontSize="30" fontWeight="700" fill={t.color}>
+              {t.text}
+            </text>
+          ) : (
+            <rect x="10" y="12" width="26" height="40" rx="3" fill="none" stroke={t.color} strokeWidth="3.5" />
+          )}
+        </g>
+      ))}
+      <circle cx="118" cy="124" r="9" fill="#dcb45c" />
+      <text x="118" y="128" textAnchor="middle" fontSize="11" fontWeight="700" fill="#231a05">
+        南
+      </text>
+    </svg>
+  );
+}
+
+/** Three coloured lines meeting at shaped stations, with a train on the red one. */
+function DispatcherArt() {
+  const ink = "#252a34";
+  return (
+    <svg viewBox="0 0 236 148" aria-hidden="true">
+      <path d="M150 -4c-6 40 26 70 8 100s10 40 4 56" stroke="#bcd3e0" strokeWidth="16" fill="none" strokeLinecap="round" />
+      <g fill="none" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M24 40 L92 40 L150 100 L212 100" stroke="#e85d5d" />
+        <path d="M44 118 L92 40 L118 14" stroke="#4c8ed9" />
+        <path d="M44 118 L150 100 L196 30" stroke="#56a77a" />
+      </g>
+      <g transform="translate(0 9) rotate(46 126 66)">
+        <rect x="111" y="58" width="30" height="16" rx="4" fill="#e85d5d" stroke="#e8e4d8" strokeWidth="2" />
+        <g fill="#fff">
+          <circle cx="117" cy="62" r="2.2" />
+          <rect x="123.8" y="59.8" width="4.4" height="4.4" />
+          <circle cx="134" cy="62" r="2.2" />
+          <circle cx="117" cy="70" r="2.2" />
+        </g>
+      </g>
+      <g fill="#e8e4d8" stroke={ink} strokeWidth="4" strokeLinejoin="round">
+        <circle cx="24" cy="40" r="9" />
+        <path d="M92 28 103 47H81Z" />
+        <rect x="141" y="91" width="18" height="18" />
+        <circle cx="212" cy="100" r="9" />
+        <circle cx="44" cy="118" r="9" />
+        <path d="M118 3l3 7 7.6.6-5.8 5 1.8 7.4-6.6-4-6.6 4 1.8-7.4-5.8-5 7.6-.6Z" />
+        <path d="M196 19l10 11-10 11-10-11Z" />
+      </g>
+      <g fill={ink}>
+        <circle cx="34" cy="54" r="2.4" />
+        <path d="M40 51.5l3 4.5h-6Z" />
+        <rect x="46" y="51.6" width="4.6" height="4.6" />
+      </g>
+    </svg>
+  );
+}
+
 const GAMES = [
   {
     href: "/minefield",
@@ -182,6 +296,27 @@ const GAMES = [
     text: "Build a deck of elemental cards and chain combinations through twelve encounters.",
     art: <ArcanaArt />,
     artClass: "hub-art-arcana",
+  },
+  {
+    href: "/plinko",
+    name: "Plinko",
+    text: "Drop balls through a board of pegs and aim for the big multipliers. Points only.",
+    art: <PlinkoArt />,
+    artClass: "hub-art-plinko",
+  },
+  {
+    href: "/singapore-mahjong",
+    name: "Singapore Mahjong",
+    text: "Build a winning hand before three AI opponents do. Six difficulty levels, points only.",
+    art: <MahjongArt />,
+    artClass: "hub-art-mahjong",
+  },
+  {
+    href: "/train-dispatcher",
+    name: "Train Dispatcher",
+    text: "Draw railway lines between stations and keep a growing city moving. Five maps.",
+    art: <DispatcherArt />,
+    artClass: "hub-art-dispatcher",
   },
 ];
 

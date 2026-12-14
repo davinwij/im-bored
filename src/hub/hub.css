@@ -135,8 +135,20 @@ html:has(.hub) {
   background: #071b2d;
 }
 
+.hub-art-plinko {
+  background: radial-gradient(ellipse at 50% 20%, #2a2f66, #191e2e 62%, #10131f);
+}
+
+.hub-art-mahjong {
+  background: radial-gradient(ellipse at 50% 35%, #17684c, #0e4a37 55%, #07201a);
+}
+
 .hub-art-arcana {
   background: radial-gradient(ellipse at 50% 30%, #3b2a5c, #211b2b 60%, #15121d);
+}
+
+.hub-art-dispatcher {
+  background: #e8e4d8;
 }
 
 .hub-art-cards {
@@ -161,6 +173,12 @@ html:has(.hub) {
 .hub-clue {
   font-family: var(--font-oxanium), ui-sans-serif, system-ui, sans-serif;
   font-size: 17px;
+  font-weight: 800;
+}
+
+.hub-slot {
+  font-family: var(--font-oxanium), ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
   font-weight: 800;
 }
 
